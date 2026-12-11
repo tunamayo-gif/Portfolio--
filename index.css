@@ -64,20 +64,11 @@ a {
 }
 
 .header {
-  margin: 50px 0 0;
-  padding: 0 16px;
-  box-sizing: border-box;
-  width: 100%;
   background-image: url("Portfolio.png");
-  background-size: 100% 100%;
+  background-size: cover;      /* ← แทน 100% 100% */
   background-position: center;
   background-repeat: no-repeat;
-  aspect-ratio: 1600 / 600; 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #796355;
-  font-size: clamp(24px, 7vw, 100px);
+  aspect-ratio: 1600 / 600;    /* ← สัดส่วนรูปจริง */
 }
 
 .bggif {
