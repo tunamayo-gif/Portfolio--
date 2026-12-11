@@ -432,3 +432,37 @@ document.addEventListener("DOMContentLoaded", () => {
   initHall();
   initLightbox();
 });
+
+/* ---------------------------------------------------------------------
+   SCROLL FADE-UP FOR PAGE SECTIONS
+   --------------------------------------------------------------------- */
+function initScrollFade() {
+  const targets = document.querySelectorAll(
+    ".about-banner, .aboutme, .about-banner1, .sop-section, .about-banner2, .hall"
+  );
+  if (!targets.length) return;
+
+  targets.forEach((el) => el.classList.add("scroll-fade"));
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+document.addEventListener("DOMContentLoaded", initScrollFade);

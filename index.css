@@ -27,7 +27,7 @@ a {
   align-items: center;
   gap: 20px;
   padding: 0 12px;
-  background-color: #b0eff8;
+  background: linear-gradient(to bottom, #d6faff, #b0eff8);  /* ← แก้ตรงนี้ */
   height: 50px;
   z-index: 1000;
   font-family: "Comfortaa", cursive;
@@ -67,17 +67,17 @@ a {
   margin: 50px 0 0;
   padding: 0 16px;
   box-sizing: border-box;
-  text-align: center;
-  font-family: "Bonbon", cursive;
-  background-image: url("https://i.pinimg.com/736x/39/91/54/399154690b691e06c22cb4ea2bfe2c74.jpg");
-  background-size: cover;
+  width: 100%;
+  background-image: url("Portfolio.png");
+  background-size: 100% 100%;
   background-position: center;
-  height: clamp(260px, 45vw, 500px);
+  background-repeat: no-repeat;
+  aspect-ratio: 1600 / 600; 
   display: flex;
   justify-content: center;
   align-items: center;
   color: #796355;
-  font-size: clamp(44px, 11vw, 100px);
+  font-size: clamp(24px, 7vw, 100px);
 }
 
 .bggif {
@@ -995,4 +995,25 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .fade-up, .paper, .comments-wrap, .lightbox, .lightbox-figure { transition: none; }
   html { scroll-behavior: auto; }
+}
+
+/* ----- Scroll Fade-Up Animation ----- */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
