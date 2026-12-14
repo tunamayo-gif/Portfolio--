@@ -93,8 +93,11 @@ tabButtons.forEach((btn) => {
 });
 
 // แสดงข้อมูลส่วนตัวตั้งแต่โหลดหน้า
-setActiveButton("info");
-renderTab("info");
+// (หน้าอื่นที่ไม่มีส่วน About me จะข้ามไป)
+if (tabBanner && tabDetail && tabPhoto && tabRight) {
+  setActiveButton("info");
+  renderTab("info");
+}
 
 
 const SOP_PHOTOS = [
@@ -366,8 +369,6 @@ function initHall() {
     commentBtn.setAttribute("aria-label", open ? "Hide comments" : "Show comments");
   });
 
-  
-
   // first render
   renderText();
   loadInto(photo, { src: HALL_ITEMS[0].src, alt: HALL_ITEMS[0].name }, () => {});
@@ -423,6 +424,45 @@ function initLightbox() {
 }
 
 /* ---------------------------------------------------------------------
+   7) HALL INSTRUCTION POP-UP  (auto-opens when entering Hall of Fame)
+   --------------------------------------------------------------------- */
+function initHallGuide() {
+  const overlay = document.getElementById("guideOverlay");
+  const closeBtn = document.getElementById("guideClose");
+  if (!overlay || !closeBtn) return;
+
+  let hideTimer = null;
+
+  function open() {
+    clearTimeout(hideTimer);
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => overlay.classList.add("open"));
+    });
+    closeBtn.focus();
+  }
+
+  function close() {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+    hideTimer = setTimeout(() => {
+      overlay.hidden = true;
+    }, 300);
+  }
+
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!overlay.hidden && e.key === "Escape") close();
+  });
+
+  open();
+}
+
+/* ---------------------------------------------------------------------
    START
    --------------------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
@@ -431,15 +471,14 @@ document.addEventListener("DOMContentLoaded", () => {
   initSopSlider();
   initHall();
   initLightbox();
+  initHallGuide();
 });
 
 /* ---------------------------------------------------------------------
    SCROLL FADE-UP FOR PAGE SECTIONS
    --------------------------------------------------------------------- */
 function initScrollFade() {
-  const targets = document.querySelectorAll(
-    ".about-banner, .aboutme, .about-banner1, .sop-section, .about-banner2, .hall"
-  );
+  const targets = document.querySelectorAll(".frame");
   if (!targets.length) return;
 
   targets.forEach((el) => el.classList.add("scroll-fade"));

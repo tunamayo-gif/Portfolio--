@@ -9,189 +9,46 @@
 <body>
     <div class="navbar">
         <nav>
-            <div class="btnnav"><a href="#home">Home</a></div>
-            <div class="btnnav"><a href="#about">About me</a></div>
-            <div class="btnnav"><a href="#sop">SOP</a></div>
-            <div class="btnnav"><a href="#gallery">Gallery</a></div>
+            <div class="btnnav active"><a href="index.html">Home</a></div>
+            <div class="btnnav"><a href="index.html#about">About me</a></div>
+            <div class="btnnav"><a href="sop.html">SOP</a></div>
+            <div class="btnnav"><a href="gallery.html">Hall of fame</a></div>
         </nav>
     </div>
 
     <h1 class="header" id="home"><span id="headerText"></span></h1>
 
-    
-    <div class="bggif">
-        <div class="about-banner" id="about">
-            <div class="about-box">about me</div>
-        </div>
+    <div class="awning" aria-hidden="true"></div>
 
-        <div class="aboutme">
-            <div class="plaid-card">
-                <div class="plaid-top">
+    <div class="bggif">
+        <!-- ===================== ABOUT ME ===================== -->
+        <section class="frame frame--about plaid-card" id="about">
+            <div class="frame-top">
+                <h2 class="frame-title">About me !</h2>
+            </div>
+
+            <div class="frame-body plaid-body">
+                <div class="tab-row">
                     <button class="tab-btn" data-tab="info">personal information</button>
                     <button class="tab-btn" data-tab="education">Education</button>
                     <button class="tab-btn" data-tab="contact">Contact</button>
                 </div>
 
-                <div class="plaid-body">
-                    <div class="profile-photo">
-                        <img id="tabPhoto" alt="profile">
-                    </div>
-
-                    <div class="profile-info" id="tabRight">
-                        <div class="info-banner" id="tabBanner"></div>
-                        <div id="tabDetail"></div>
-                    </div>
+                <div class="profile-photo">
+                    <img id="tabPhoto" alt="profile">
                 </div>
 
-                <div class="plaid-bottom"></div>
-            </div>
-        </div>
-
-        <div class="about-banner1" id="sop">
-            <div class="about-box1">Statement of Purpose</div>
-        </div>
-
-        <section class="sop-section">
-            <!-- left side: photo slider + note -->
-            <div class="sop-left">
-                <div class="sop-card sop-card--pink">
-                    <div class="sop-photo">
-                        <img id="sopPhoto" src="images/sop-1.svg" alt="Photo 1">
-                    </div>
-                    <div class="sop-arrows">
-                        <button class="arrow-btn" id="sopPrev" type="button" aria-label="Previous photo">
-                            <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="32,5 7,20 32,35"/></svg>
-                        </button>
-                        <button class="arrow-btn" id="sopNext" type="button" aria-label="Next photo">
-                            <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="8,5 33,20 8,35"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="sop-card sop-card--blue">
-                    <div class="sop-note">
-                        About this part : you can view SoP in the <b>"CLICK HERE TO SEE SoP!!!!!.file"</b>
-                    </div>
+                <div class="profile-info" id="tabRight">
+                    <div class="info-banner" id="tabBanner"></div>
+                    <div id="tabDetail"></div>
                 </div>
             </div>
 
-            <!-- right side: chatroom -->
-            <div class="chatroom">
-                <div class="window-bar">CHATROOM</div>
-
-                <div class="chat-body" id="chatBody">
-                    <!-- message 1 : committee -->
-                    <div class="chat-msg chat-msg--in">
-                        <img class="chat-avatar" src="https://i.pinimg.com/1200x/a3/21/bb/a321bbf9124cbd0ec94a3b59c95df0a7.jpg" alt="committee">
-                        <div class="chat-col">
-                            <div class="bubble bubble--in">hey! i am the committee. Would you mind showing your SoP ???</div>
-                            <span class="chat-time">3.00 AM.</span>
-                        </div>
-                    </div>
-
-                    <!-- message 2 : you -->
-                    <div class="chat-msg chat-msg--out">
-                        <div class="chat-meta"><span>Read</span><span>3.00 AM.</span></div>
-                        <div class="bubble bubble--out">hello! Glad you finally reach my website !</div>
-                    </div>
-
-                    <!-- message 3 : the file (click to open the paper) -->
-                    <div class="chat-msg chat-msg--out">
-                        <div class="chat-meta"><span>Read</span><span>3.00 AM.</span></div>
-                        <button class="bubble bubble--out bubble--file" id="sopFile" type="button">
-                            <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M6 2.5h8.5L19.5 7.5V21a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z"/>
-                                <path d="M14.5 2.5v5h5"/>
-                                <path d="M8.5 12h7M8.5 15h7M8.5 18h5"/>
-                            </svg>
-                            <span>CLICK HERE TO SEE SOP !!!!!.file</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="chat-input">
-                    <input type="text" placeholder="Type here. . ." readonly aria-label="Chat message (decorative)">
-                </div>
-            </div>
-        </section>
-
-        <!-- paper pop-up (opens when the .file bubble is clicked) -->
-        <div class="paper-overlay" id="paperOverlay" hidden>
-            <div class="paper" role="dialog" aria-modal="true" aria-labelledby="paperTitle">
-                <button class="paper-close" id="paperClose" type="button" aria-label="Close">&times;</button>
-                <h3 class="paper-title" id="paperTitle">Statement of Purpose</h3>
-                <!-- put YOUR photo here: change the src to your own image -->
-                <img class="paper-photo" src="Add a subheading.png" alt="My Statement of Purpose">
-            </div>
-        </div>
-
-        <!-- ===================== HALL OF FAME ===================== -->
-        <div class="about-banner2" id="gallery">
-            <div class="about-box2">Hall of Fame</div>
-        </div>
-
-        <section class="hall">
-            <div class="hall-bar">
-                <button class="arrow-btn arrow-btn--small" id="hallPrev" type="button" aria-label="Previous picture">
-                    <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="32,5 7,20 32,35"/></svg>
-                </button>
-                <span class="hall-count" id="hallCount">1 / 3</span>
-                <button class="arrow-btn arrow-btn--small" id="hallNext" type="button" aria-label="Next picture">
-                    <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="8,5 33,20 8,35"/></svg>
-                </button>
-            </div>
-
-            <div class="hall-body">
-                <div class="hall-photo" id="hallPhotoBtn" role="button" tabindex="0" aria-label="View bigger photo">
-                    <img id="hallPhoto" src="images/hall-1.svg" alt="Neptune">
-                </div>
-
-                <div class="hall-info" id="hallInfo">
-                    <div class="hall-head">
-                        <img class="hall-avatar" src="https://i.pinimg.com/1200x/a3/21/bb/a321bbf9124cbd0ec94a3b59c95df0a7.jpg" alt="">
-                        <h3 id="hallName">Neptune</h3>
-                    </div>
-
-                    <p class="hall-desc">
-                        <span class="hall-desc-label">description :</span>
-                        <span id="hallDesc"></span>
-                    </p>
-
-                    <div class="hall-actions">
-                        <button class="icon-btn" id="likeBtn" type="button" aria-pressed="false" aria-label="Like">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 20.5s-7.8-4.7-9.7-9.6C1 7.4 3.1 4 6.6 4c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.5 0 5.6 3.4 4.3 6.9-1.9 4.9-9.7 9.6-9.7 9.6z"/>
-                            </svg>
-                        </button>
-                        <button class="icon-btn" id="commentBtn" type="button" aria-expanded="false" aria-controls="hallComments" aria-label="Show comments">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 3.5c-5 0-9 3.4-9 7.7 0 2 .9 3.8 2.4 5.1L4.3 20.5l4.2-1.9c1.1.3 2.3.5 3.5.5 5 0 9-3.4 9-7.7S17 3.5 12 3.5z"/>
-                                <circle class="dot" cx="8" cy="11.3" r="1"/>
-                                <circle class="dot" cx="12" cy="11.3" r="1"/>
-                                <circle class="dot" cx="16" cy="11.3" r="1"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- comment section (slides open when the comment button is clicked) -->
-            <div class="comments-wrap" id="hallComments" inert>
-                <div class="comments-inner">
-                    <div class="comments-title" id="commentsTitle">Comments</div>
-                    <ul class="comment-list" id="commentList"></ul>
-                </div>
-            </div>
+            <div class="frame-bottom"></div>
         </section>
     </div>
 
-    <div class="lightbox" id="lightbox" hidden>
-        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
-        <figure class="lightbox-figure">
-            <img id="lightboxImg" alt="">
-            <figcaption id="lightboxCaption"></figcaption>
-        </figure>
-    </div>
+    
 
     <script src="java.js"></script>
 </body>

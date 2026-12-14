@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO | Hall of fame</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="navbar">
+        <nav>
+            <div class="btnnav"><a href="index.html">Home</a></div>
+            <div class="btnnav"><a href="index.html#about">About me</a></div>
+            <div class="btnnav"><a href="sop.html">SOP</a></div>
+            <div class="btnnav active"><a href="gallery.html">Hall of fame</a></div>
+        </nav>
+    </div>
+
+    <div class="awning" aria-hidden="true"></div>
+
+    <div class="bggif">
+        <!-- ===================== HALL OF FAME ===================== -->
+        <section class="frame frame--hall" id="gallery">
+            <div class="frame-top">
+                <h2 class="frame-title">Hall of Fame</h2>
+            </div>
+
+            <div class="frame-body">
+                <div class="hall">
+                    <div class="hall-bar">
+                        <button class="arrow-btn arrow-btn--small" id="hallPrev" type="button" aria-label="Previous picture">
+                            <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="32,5 7,20 32,35"/></svg>
+                        </button>
+                        <span class="hall-count" id="hallCount">1 / 3</span>
+                        <button class="arrow-btn arrow-btn--small" id="hallNext" type="button" aria-label="Next picture">
+                            <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="8,5 33,20 8,35"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="hall-body">
+                        <div class="hall-photo" id="hallPhotoBtn" role="button" tabindex="0" aria-label="View bigger photo">
+                            <img id="hallPhoto" src="images/hall-1.svg" alt="Neptune">
+                        </div>
+
+                        <div class="hall-info" id="hallInfo">
+                            <div class="hall-head">
+                                <img class="hall-avatar" src="https://i.pinimg.com/1200x/a3/21/bb/a321bbf9124cbd0ec94a3b59c95df0a7.jpg" alt="">
+                                <h3 id="hallName">Neptune</h3>
+                            </div>
+
+                            <p class="hall-desc">
+                                <span class="hall-desc-label">description :</span>
+                                <span id="hallDesc"></span>
+                            </p>
+
+                            <div class="hall-actions">
+                                <button class="icon-btn" id="likeBtn" type="button" aria-pressed="false" aria-label="Like">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 20.5s-7.8-4.7-9.7-9.6C1 7.4 3.1 4 6.6 4c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.5 0 5.6 3.4 4.3 6.9-1.9 4.9-9.7 9.6-9.7 9.6z"/>
+                                    </svg>
+                                </button>
+                                <button class="icon-btn" id="commentBtn" type="button" aria-expanded="false" aria-controls="hallComments" aria-label="Show comments">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 3.5c-5 0-9 3.4-9 7.7 0 2 .9 3.8 2.4 5.1L4.3 20.5l4.2-1.9c1.1.3 2.3.5 3.5.5 5 0 9-3.4 9-7.7S17 3.5 12 3.5z"/>
+                                        <circle class="dot" cx="8" cy="11.3" r="1"/>
+                                        <circle class="dot" cx="12" cy="11.3" r="1"/>
+                                        <circle class="dot" cx="16" cy="11.3" r="1"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- comment section (slides open when the comment button is clicked) -->
+                    <div class="comments-wrap" id="hallComments" inert>
+                        <div class="comments-inner">
+                            <div class="comments-title" id="commentsTitle">Comments</div>
+                            <ul class="comment-list" id="commentList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="frame-bottom"></div>
+        </section>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImg" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+    </div>
+
+    <div class="guide-overlay" id="guideOverlay" hidden>
+        <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+            <button class="guide-close" id="guideClose" type="button" aria-label="Close">&times;</button>
+            <h3 class="guide-title" id="guideTitle">Instruction</h3>
+            <img class="guide-img" src="Portfolio (1).png" alt="Hall of Fame instruction">
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+</html>
